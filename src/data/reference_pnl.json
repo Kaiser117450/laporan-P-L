@@ -1,0 +1,407 @@
+[
+  {
+    "row": 22,
+    "kode": "Kode",
+    "keterangan": "Keterangan",
+    "totalDelivery": null,
+    "pctDelivery": null,
+    "totalUsage": null,
+    "pctUsage": null
+  },
+  {
+    "row": 23,
+    "kode": null,
+    "keterangan": "SALES",
+    "totalDelivery": null,
+    "pctDelivery": null,
+    "totalUsage": null,
+    "pctUsage": null
+  },
+  {
+    "row": 24,
+    "kode": 4000,
+    "keterangan": "— Revenue (sales)",
+    "totalDelivery": 229872000.0,
+    "pctDelivery": 1.0,
+    "totalUsage": 229872000.0,
+    "pctUsage": 1.0
+  },
+  {
+    "row": 25,
+    "kode": null,
+    "keterangan": "COGS",
+    "totalDelivery": null,
+    "pctDelivery": null,
+    "totalUsage": null,
+    "pctUsage": null
+  },
+  {
+    "row": 26,
+    "kode": 5000,
+    "keterangan": "— COGS (HPP)",
+    "totalDelivery": 136754693.0,
+    "pctDelivery": 0.5949167058188906,
+    "totalUsage": 125170521.0,
+    "pctUsage": 0.5445226952390896
+  },
+  {
+    "row": 27,
+    "kode": null,
+    "keterangan": "GROSS MARGIN",
+    "totalDelivery": 93117307.0,
+    "pctDelivery": 0.4050832941811095,
+    "totalUsage": 104701479.0,
+    "pctUsage": 0.4554773047609104
+  },
+  {
+    "row": 28,
+    "kode": null,
+    "keterangan": "OPERASIONAL COST",
+    "totalDelivery": null,
+    "pctDelivery": null,
+    "totalUsage": null,
+    "pctUsage": null
+  },
+  {
+    "row": 29,
+    "kode": 6101,
+    "keterangan": "— Royalty",
+    "totalDelivery": 2275732.8000000003,
+    "pctDelivery": 0.0099,
+    "totalUsage": 2275732.8000000003,
+    "pctUsage": 0.0099
+  },
+  {
+    "row": 30,
+    "kode": 6102,
+    "keterangan": "— Administrasi Bank",
+    "totalDelivery": 0.0,
+    "pctDelivery": 0.0,
+    "totalUsage": null,
+    "pctUsage": 0.0
+  },
+  {
+    "row": 31,
+    "kode": 6109,
+    "keterangan": "— Biaya Harian",
+    "totalDelivery": 6190118.0,
+    "pctDelivery": 0.02692854284123338,
+    "totalUsage": 6161864.0,
+    "pctUsage": 0.026805630959838518
+  },
+  {
+    "row": 32,
+    "kode": 6110,
+    "keterangan": "— Biaya Gaji Mitra Gerai",
+    "totalDelivery": 19323333.0,
+    "pctDelivery": 0.08406127323031948,
+    "totalUsage": 19323333.0,
+    "pctUsage": 0.08406127323031948
+  },
+  {
+    "row": 33,
+    "kode": null,
+    "keterangan": "TOTAL OPERASIONAL COST",
+    "totalDelivery": 27789183.8,
+    "pctDelivery": 0.12088981607155287,
+    "totalUsage": 25485197.0,
+    "pctUsage": 0.110866904190158
+  },
+  {
+    "row": 34,
+    "kode": null,
+    "keterangan": "OPS PROFIT BEFORE TAX",
+    "totalDelivery": 65328123.2,
+    "pctDelivery": 0.28419347810955664,
+    "totalUsage": 79216282.0,
+    "pctUsage": 0.34461040057075243
+  },
+  {
+    "row": 35,
+    "kode": null,
+    "keterangan": "TAX (Pajak)",
+    "totalDelivery": null,
+    "pctDelivery": null,
+    "totalUsage": null,
+    "pctUsage": null
+  },
+  {
+    "row": 36,
+    "kode": 6201,
+    "keterangan": "— TAX (Pajak)",
+    "totalDelivery": 1149360.0,
+    "pctDelivery": 0.005,
+    "totalUsage": 1149360.0,
+    "pctUsage": 0.005
+  },
+  {
+    "row": 37,
+    "kode": null,
+    "keterangan": "OPS PROFIT BEFORE INCENTIVE",
+    "totalDelivery": 64178763.2,
+    "pctDelivery": 0.27919347810955664,
+    "totalUsage": 78066922.0,
+    "pctUsage": 0.3396104005707524
+  },
+  {
+    "row": 38,
+    "kode": null,
+    "keterangan": "INCENTIVE",
+    "totalDelivery": null,
+    "pctDelivery": null,
+    "totalUsage": null,
+    "pctUsage": null
+  },
+  {
+    "row": 39,
+    "kode": 6301,
+    "keterangan": "— Insentif Crew Gerai",
+    "totalDelivery": 3907824.0000000005,
+    "pctDelivery": 0.017,
+    "totalUsage": 3907824.0000000005,
+    "pctUsage": 0.017
+  },
+  {
+    "row": 40,
+    "kode": 6302,
+    "keterangan": "— Insentif SPV",
+    "totalDelivery": 689616.0,
+    "pctDelivery": 0.003,
+    "totalUsage": 689616.0,
+    "pctUsage": 0.003
+  },
+  {
+    "row": 41,
+    "kode": 6303,
+    "keterangan": "— Insentif AM",
+    "totalDelivery": 574680.0,
+    "pctDelivery": 0.0025,
+    "totalUsage": 574680.0,
+    "pctUsage": 0.0025
+  },
+  {
+    "row": 42,
+    "kode": null,
+    "keterangan": "TOTAL INCENTIVE",
+    "totalDelivery": 5172120.0,
+    "pctDelivery": 0.0225,
+    "totalUsage": 5172120.0,
+    "pctUsage": 0.0225
+  },
+  {
+    "row": 43,
+    "kode": null,
+    "keterangan": "OPS PROFIT AFTER TAX & INCENTIVE",
+    "totalDelivery": 59006643.2,
+    "pctDelivery": 0.2566934781095566,
+    "totalUsage": 72894802.0,
+    "pctUsage": 0.3171104005707524
+  },
+  {
+    "row": 44,
+    "kode": null,
+    "keterangan": "SAVING",
+    "totalDelivery": null,
+    "pctDelivery": null,
+    "totalUsage": null,
+    "pctUsage": null
+  },
+  {
+    "row": 45,
+    "kode": 6401,
+    "keterangan": "— Sewa Toko",
+    "totalDelivery": 7500000.0,
+    "pctDelivery": 0.03262685320526206,
+    "totalUsage": 7500000.0,
+    "pctUsage": 0.03262685320526206
+  },
+  {
+    "row": 46,
+    "kode": 6402,
+    "keterangan": "— Simpanan Marketing",
+    "totalDelivery": 2000000.0,
+    "pctDelivery": 0.008700494188069882,
+    "totalUsage": 2000000.0,
+    "pctUsage": 0.008700494188069882
+  },
+  {
+    "row": 47,
+    "kode": 6403,
+    "keterangan": "— Simpanan Pajak Daerah",
+    "totalDelivery": 600000.0,
+    "pctDelivery": 0.002610148256420965,
+    "totalUsage": 600000.0,
+    "pctUsage": 0.002610148256420965
+  },
+  {
+    "row": 48,
+    "kode": 6404,
+    "keterangan": "— THR",
+    "totalDelivery": 1600000.0,
+    "pctDelivery": 0.006960395350455906,
+    "totalUsage": 1600000.0,
+    "pctUsage": 0.006960395350455906
+  },
+  {
+    "row": 49,
+    "kode": 6405,
+    "keterangan": "— Renovasi",
+    "totalDelivery": 1000000.0,
+    "pctDelivery": 0.004350247094034941,
+    "totalUsage": 1000000.0,
+    "pctUsage": 0.004350247094034941
+  },
+  {
+    "row": 50,
+    "kode": 6406,
+    "keterangan": "— Pos",
+    "totalDelivery": 100000.0,
+    "pctDelivery": 0.0004350247094034941,
+    "totalUsage": 100000.0,
+    "pctUsage": 0.0004350247094034941
+  },
+  {
+    "row": 51,
+    "kode": 6407,
+    "keterangan": "— Simpanan Operasional",
+    "totalDelivery": 500000.0,
+    "pctDelivery": null,
+    "totalUsage": 500000.0,
+    "pctUsage": 0.0021751235470174705
+  },
+  {
+    "row": 52,
+    "kode": 6408,
+    "keterangan": "— Simpanan lain",
+    "totalDelivery": 200000.0,
+    "pctDelivery": null,
+    "totalUsage": 200000.0,
+    "pctUsage": 0.0008700494188069882
+  },
+  {
+    "row": 53,
+    "kode": null,
+    "keterangan": "TOTAL SAVING",
+    "totalDelivery": 13500000.0,
+    "pctDelivery": 0.05872833576947171,
+    "totalUsage": 13500000.0,
+    "pctUsage": 0.05872833576947171
+  },
+  {
+    "row": 54,
+    "kode": null,
+    "keterangan": "OPS PROFIT AFTER TAX, INC & SAVING",
+    "totalDelivery": 45506643.2,
+    "pctDelivery": 0.19796514234008494,
+    "totalUsage": 59394802.0,
+    "pctUsage": 0.25838206480128073
+  },
+  {
+    "row": 55,
+    "kode": null,
+    "keterangan": "INFAQ, PRIVE",
+    "totalDelivery": null,
+    "pctDelivery": null,
+    "totalUsage": null,
+    "pctUsage": null
+  },
+  {
+    "row": 56,
+    "kode": 6501,
+    "keterangan": "— Infaq",
+    "totalDelivery": 689616.0,
+    "pctDelivery": 0.003,
+    "totalUsage": 689616.0,
+    "pctUsage": 0.003
+  },
+  {
+    "row": 57,
+    "kode": 6502,
+    "keterangan": "— Prive",
+    "totalDelivery": 0.0,
+    "pctDelivery": null,
+    "totalUsage": 0.0,
+    "pctUsage": 0.0
+  },
+  {
+    "row": 58,
+    "kode": null,
+    "keterangan": "TOTAL INFAQ, PRIVE",
+    "totalDelivery": 689616.0,
+    "pctDelivery": 0.003,
+    "totalUsage": 689616.0,
+    "pctUsage": 0.003
+  },
+  {
+    "row": 59,
+    "kode": null,
+    "keterangan": "PROFIT BEFORE FEE PENGELOLA, CSR",
+    "totalDelivery": 44817027.2,
+    "pctDelivery": 0.19496514234008494,
+    "totalUsage": 58705186.0,
+    "pctUsage": 0.25538206480128073
+  },
+  {
+    "row": 60,
+    "kode": null,
+    "keterangan": "FEE PENGELOLA, CSR",
+    "totalDelivery": null,
+    "pctDelivery": null,
+    "totalUsage": null,
+    "pctUsage": null
+  },
+  {
+    "row": 61,
+    "kode": 7101,
+    "keterangan": "— PENGELOLA STORE WILAYAH (5%)",
+    "totalDelivery": 2240851.3600000003,
+    "pctDelivery": 0.009748257117004248,
+    "totalUsage": 2935259.3000000003,
+    "pctUsage": 0.012769103240064037
+  },
+  {
+    "row": 62,
+    "kode": 7102,
+    "keterangan": "— CSR OWNER (1%)",
+    "totalDelivery": 448170.27200000006,
+    "pctDelivery": 0.0019496514234008495,
+    "totalUsage": 587051.86,
+    "pctUsage": 0.002553820648012807
+  },
+  {
+    "row": 63,
+    "kode": null,
+    "keterangan": "TOTAL FEE PENGELOLA, CSR",
+    "totalDelivery": 2689021.632,
+    "pctDelivery": 0.011697908540405096,
+    "totalUsage": 3522311.16,
+    "pctUsage": 0.015322923888076843
+  },
+  {
+    "row": 64,
+    "kode": null,
+    "keterangan": "NETT PROFIT",
+    "totalDelivery": 42128005.568,
+    "pctDelivery": 0.18326723379967985,
+    "totalUsage": 55182874.84,
+    "pctUsage": 0.24005914091320388
+  },
+  {
+    "row": 65,
+    "kode": null,
+    "keterangan": "LABA STORE WILAYAH / Investor",
+    "totalDelivery": 0.0,
+    "pctDelivery": null,
+    "totalUsage": 0.0,
+    "pctUsage": 0.0
+  },
+  {
+    "row": 66,
+    "kode": null,
+    "keterangan": "LABA WILAYAH PUSAT / Bisnis Owner",
+    "totalDelivery": 0.0,
+    "pctDelivery": null,
+    "totalUsage": 0.0,
+    "pctUsage": 0.0
+  }
+]

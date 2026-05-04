@@ -1,0 +1,639 @@
+[
+  {
+    "no": 1,
+    "name": "Ayam Roasted 07-08",
+    "unit": "Ekor",
+    "price": 35450.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 2,
+    "name": "Saos Cabe Delmonte",
+    "unit": "Dus/480pcs",
+    "price": 114349.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 3,
+    "name": "P. Kecil Polos 15",
+    "unit": "Pack",
+    "price": 5966.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 4,
+    "name": "P. Besar Polos 24",
+    "unit": "Pack",
+    "price": 12468.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 5,
+    "name": "Plastik Uk 28",
+    "unit": "Pack",
+    "price": 21516.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 6,
+    "name": "Plastik Jumbo",
+    "unit": "Pack",
+    "price": 16030.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 7,
+    "name": "Plastik Tangan",
+    "unit": "Pack",
+    "price": 5547.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 8,
+    "name": "Beras Super 25kg",
+    "unit": "1kg",
+    "price": 15656.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 9,
+    "name": "Beras Super 10kg",
+    "unit": "1kg",
+    "price": 15656.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 10,
+    "name": "Kentang",
+    "unit": "Pack/2kg",
+    "price": 53744.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 11,
+    "name": "Gas 12kg",
+    "unit": "Tabung",
+    "price": 196000.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 12,
+    "name": "Gas 5,5kg",
+    "unit": "Tabung",
+    "price": 93000.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 13,
+    "name": "Cup Sambal (35ml)",
+    "unit": "Pack/50PCS",
+    "price": 8754.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 14,
+    "name": "Cup Sambal (25ml)",
+    "unit": "Pak/50pcs",
+    "price": 6603.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 15,
+    "name": "Kertas Burger",
+    "unit": "Pak",
+    "price": 7708.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 16,
+    "name": "Gelas Uk 14",
+    "unit": "Roll/50pcs",
+    "price": 136.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 17,
+    "name": "Pewarna Kuning",
+    "unit": "Btl",
+    "price": 18909.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 18,
+    "name": "Pewarna Orange",
+    "unit": "Btl",
+    "price": 18909.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 19,
+    "name": "Plastik Sealer",
+    "unit": "Pack",
+    "price": 45914.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 20,
+    "name": "Sedotan Besar",
+    "unit": "Pcs",
+    "price": 99.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 21,
+    "name": "Sedotan Kecil",
+    "unit": "Pcs",
+    "price": 36.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 22,
+    "name": "Kertas Nasi Persegi",
+    "unit": "Pack",
+    "price": 24992.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 23,
+    "name": "Kertas Nasi Bunga",
+    "unit": "Pack",
+    "price": 16630.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 24,
+    "name": "Prima 600ml",
+    "unit": "Dus/24",
+    "price": 30099.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 25,
+    "name": "FT 350ml",
+    "unit": "Dus/12",
+    "price": 40282.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 26,
+    "name": "TB 350ml",
+    "unit": "Dus/12",
+    "price": 40282.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 27,
+    "name": "TBK 200ml",
+    "unit": "Dus/24",
+    "price": 50309.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 28,
+    "name": "Stee 390ml",
+    "unit": "Dus/12",
+    "price": 22792.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 29,
+    "name": "Saos Hot BBQ",
+    "unit": "Pouch/500gr",
+    "price": 19195.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 30,
+    "name": "Saos Deli",
+    "unit": "Pouch/1kg",
+    "price": 23436.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 31,
+    "name": "Saos Korea Level 5",
+    "unit": "Pouch/500gr",
+    "price": 23032.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 32,
+    "name": "Saos Keju",
+    "unit": "Pack/1kg",
+    "price": 125705.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 33,
+    "name": "Saos Sambal Ijo",
+    "unit": "Pouch/500gr",
+    "price": 39416.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 34,
+    "name": "Saos Blackpaper",
+    "unit": "Pouch/500gr",
+    "price": 26632.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 35,
+    "name": "Saos Tomato Chilie",
+    "unit": "Pouch/500gr",
+    "price": 37818.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 36,
+    "name": "Saos Korea Wijen",
+    "unit": "Pouch/500gr",
+    "price": 23512.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 37,
+    "name": "Saos Onion & Mayo",
+    "unit": "Pack/1kg",
+    "price": 59124.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 38,
+    "name": "Sambal Dower",
+    "unit": "Pouch/500gr",
+    "price": 39948.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 39,
+    "name": "Saos Bolognesse",
+    "unit": "Pouch/500gr",
+    "price": 27165.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 40,
+    "name": "Beef Patties",
+    "unit": "Pack/20pcs",
+    "price": 74370.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 41,
+    "name": "Chicken Patties",
+    "unit": "Pack/10pcs",
+    "price": 28411.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 42,
+    "name": "Marjan Mangga",
+    "unit": "Btl",
+    "price": 11470.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 43,
+    "name": "Marjan Leci",
+    "unit": "Btl",
+    "price": 11598.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 44,
+    "name": "Marjan Jeruk",
+    "unit": "Btl",
+    "price": 11501.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 45,
+    "name": "Marjan Strawberry",
+    "unit": "Btl",
+    "price": 11501.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 46,
+    "name": "Marjan Lemon",
+    "unit": "Btl",
+    "price": 21004.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 47,
+    "name": "Box AGE 1 Ekor",
+    "unit": "Pcs",
+    "price": 1256.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 48,
+    "name": "Box AGE 1/2 Ekor",
+    "unit": "Pcs",
+    "price": 717.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 49,
+    "name": "Saos Tomato Pouch",
+    "unit": "Pouch/1kg",
+    "price": 14603.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 50,
+    "name": "Saos Mayonaise",
+    "unit": "Pouch/1kg",
+    "price": 26099.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 51,
+    "name": "Marjan Orange",
+    "unit": "Btl",
+    "price": 15502.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 52,
+    "name": "Minyak Samin",
+    "unit": "Pack",
+    "price": 11727.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 53,
+    "name": "Spices Mix A",
+    "unit": "1kg",
+    "price": 233811.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 54,
+    "name": "Spices Mix B",
+    "unit": "1kg",
+    "price": 233755.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 55,
+    "name": "Spices Mix C",
+    "unit": "1kg",
+    "price": 210927.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 56,
+    "name": "Beras Basmati",
+    "unit": "1kg",
+    "price": 30125.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 57,
+    "name": "Bumbu Nasi Kebuli",
+    "unit": "1gr",
+    "price": 114.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 58,
+    "name": "Bumbu Nasi Mandhi",
+    "unit": "1gr",
+    "price": 63.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 59,
+    "name": "Olive Oil 1Lt",
+    "unit": "Btl",
+    "price": 181796.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 60,
+    "name": "Benang Kasur",
+    "unit": "Pcs",
+    "price": 6904.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 61,
+    "name": "Kulit Kebab",
+    "unit": "Pack/20LBR",
+    "price": 19158.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 62,
+    "name": "Non Dairy Creamer",
+    "unit": "Pack/1kg",
+    "price": 42612.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 63,
+    "name": "Box Bento",
+    "unit": "Pcs",
+    "price": 903.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 64,
+    "name": "Box Rame-Rame",
+    "unit": "Pcs",
+    "price": 7989.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 65,
+    "name": "Paper Slave",
+    "unit": "Btl",
+    "price": 433.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 66,
+    "name": "Tas Spoundbond",
+    "unit": "Btl",
+    "price": 3771.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 67,
+    "name": "SANTTAN",
+    "unit": "Pcs",
+    "price": 13511.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 68,
+    "name": "PERMIX SAMBAL",
+    "unit": "PACK/1KG",
+    "price": 59.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 70,
+    "name": "BOX BER 6",
+    "unit": "Pcs",
+    "price": 4195.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 71,
+    "name": "BOX BER 8",
+    "unit": "Pcs",
+    "price": 5110.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 72,
+    "name": "BOX BER 10",
+    "unit": "Pcs",
+    "price": 9068.0,
+    "section": "bahan_baku"
+  },
+  {
+    "no": 1,
+    "name": "Tissue",
+    "unit": "Pack/250Lbr",
+    "price": 10532.0,
+    "section": "tambahan"
+  },
+  {
+    "no": 2,
+    "name": "Kertas POS",
+    "unit": "Pack/10ROL",
+    "price": 15254.0,
+    "section": "tambahan"
+  },
+  {
+    "no": 3,
+    "name": "Masker",
+    "unit": "Pack/50PCS",
+    "price": 21817.0,
+    "section": "tambahan"
+  },
+  {
+    "no": 4,
+    "name": "Halogen",
+    "unit": "Pcs",
+    "price": 48686.0,
+    "section": "tambahan"
+  },
+  {
+    "no": 5,
+    "name": "Seragam Age",
+    "unit": "Pcs",
+    "price": 119306.0,
+    "section": "tambahan"
+  },
+  {
+    "no": 6,
+    "name": "Seragam Age AM",
+    "unit": "Pcs",
+    "price": 118333.0,
+    "section": "tambahan"
+  },
+  {
+    "no": 7,
+    "name": "Seragam Age Kepala Toko",
+    "unit": "Pcs",
+    "price": 118333.0,
+    "section": "tambahan"
+  },
+  {
+    "no": 8,
+    "name": "Kaos Age Polo",
+    "unit": "Pcs",
+    "price": 106498.0,
+    "section": "tambahan"
+  },
+  {
+    "no": 9,
+    "name": "Kaos Age Wanita",
+    "unit": "Pcs",
+    "price": 130165.0,
+    "section": "tambahan"
+  },
+  {
+    "no": 10,
+    "name": "Seragam Age Wanita",
+    "unit": "Pcs",
+    "price": 118332.0,
+    "section": "tambahan"
+  },
+  {
+    "no": 11,
+    "name": "Apron Age",
+    "unit": "Pcs",
+    "price": 124003.0,
+    "section": "tambahan"
+  },
+  {
+    "no": 12,
+    "name": "Topi Age",
+    "unit": "Pcs",
+    "price": 31948.0,
+    "section": "tambahan"
+  },
+  {
+    "no": 13,
+    "name": "Cling",
+    "unit": "Pcs",
+    "price": 3296.0,
+    "section": "tambahan"
+  },
+  {
+    "no": 14,
+    "name": "Sunlight",
+    "unit": "Pcs",
+    "price": 7190.0,
+    "section": "tambahan"
+  },
+  {
+    "no": 15,
+    "name": "Soklin Lantai",
+    "unit": "Pcs",
+    "price": 4474.0,
+    "section": "tambahan"
+  },
+  {
+    "no": 16,
+    "name": "Rinso",
+    "unit": "Pcs",
+    "price": 15843.0,
+    "section": "tambahan"
+  },
+  {
+    "no": 17,
+    "name": "Plastik Sampah",
+    "unit": "1kg",
+    "price": 22856.0,
+    "section": "tambahan"
+  },
+  {
+    "no": 18,
+    "name": "Nota Pesanan Age",
+    "unit": "Pcs",
+    "price": 11185.0,
+    "section": "tambahan"
+  },
+  {
+    "no": 19,
+    "name": "Tumbler Age",
+    "unit": "Pcs",
+    "price": 37285.0,
+    "section": "tambahan"
+  },
+  {
+    "no": 20,
+    "name": "Balon Age",
+    "unit": "Pcs",
+    "price": 1182.0,
+    "section": "tambahan"
+  }
+]

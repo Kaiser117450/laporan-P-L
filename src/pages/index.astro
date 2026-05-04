@@ -1,0 +1,217 @@
+---
+import Layout from "../layouts/Layout.astro";
+import KpiCard from "../components/KpiCard.astro";
+import { getAllOutlets } from "../lib/seed";
+import { aggregateByWilayah, totals, topOutlets, bottomOutlets } from "../lib/aggregate";
+import { formatIDR, formatPct } from "../lib/pnl";
+
+export const prerender = true;
+
+const outlets = getAllOutlets();
+const t = totals(outlets);
+const byWilayah = aggregateByWilayah(outlets);
+const topProfit = topOutlets(outlets, "nettProfit", 5);
+const topSales = topOutlets(outlets, "sales", 5);
+const topWaste = topOutlets(outlets, "totalWasteValue", 5);
+const bottomProfit = bottomOutlets(outlets, "nettProfit", 5);
+
+const margin = t.sales ? t.nettProfit / t.sales : 0;
+---
+
+<Layout title="Overview" subtitle={`${outlets.length} outlet · Periode 2026-05`}>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <KpiCard label="Total Sales" value={formatIDR(t.sales, { compact: true })} hint="Revenue MTD seluruh outlet" />
+    <KpiCard
+      label="Nett Profit"
+      value={formatIDR(t.nettProfit, { compact: true })}
+      hint={`Margin ${formatPct(margin)}`}
+      tone={t.nettProfit >= 0 ? "positive" : "negative"}
+    />
+    <KpiCard
+      label="Total Stock Opname"
+      value={formatIDR(t.totalStockValue, { compact: true })}
+      hint="Estimasi nilai stock akhir bulan"
+    />
+    <KpiCard
+      label="Total Waste"
+      value={formatIDR(t.totalWasteValue, { compact: true })}
+      hint="Estimasi nilai produk rusak"
+      tone="negative"
+    />
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-6">
+    <div class="card lg:col-span-2">
+      <div class="flex items-center justify-between">
+        <h2 class="font-semibold">Performance per Wilayah</h2>
+        <a href="/profit" class="text-sm text-[var(--color-brand)] hover:underline"
+          >Lihat profit detail →</a
+        >
+      </div>
+      <table class="mt-3 w-full text-sm">
+        <thead>
+          <tr class="text-left text-[11px] uppercase tracking-wider text-[var(--color-ink-soft)]">
+            <th class="py-2 font-medium">Wilayah</th>
+            <th class="py-2 font-medium text-right">Outlet</th>
+            <th class="py-2 font-medium text-right">Sales</th>
+            <th class="py-2 font-medium text-right">Nett Profit</th>
+            <th class="py-2 font-medium text-right">Margin</th>
+            <th class="py-2 font-medium text-right">Stock</th>
+            <th class="py-2 font-medium text-right">Waste</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {
+            byWilayah.map((r) => {
+              const m = r.sales ? r.nettProfit / r.sales : 0;
+              return (
+                <tr>
+                  <td class="py-2 capitalize font-medium">{r.wilayah}</td>
+                  <td class="py-2 text-right tabular-nums">{r.outletCount}</td>
+                  <td class="py-2 text-right tabular-nums">
+                    {formatIDR(r.sales, { compact: true })}
+                  </td>
+                  <td
+                    class:list={[
+                      "py-2 text-right tabular-nums font-medium",
+                      r.nettProfit >= 0
+                        ? "text-[var(--color-positive)]"
+                        : "text-[var(--color-negative)]",
+                    ]}
+                  >
+                    {formatIDR(r.nettProfit, { compact: true })}
+                  </td>
+                  <td class="py-2 text-right tabular-nums">{formatPct(m)}</td>
+                  <td class="py-2 text-right tabular-nums">
+                    {formatIDR(r.totalStockValue, { compact: true })}
+                  </td>
+                  <td class="py-2 text-right tabular-nums">
+                    {formatIDR(r.totalWasteValue, { compact: true })}
+                  </td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 class="font-semibold mb-3">Bagi Hasil</h2>
+      <div class="space-y-3 text-sm">
+        <div>
+          <div class="text-[var(--color-ink-soft)] text-xs">Laba Investor (Store Wilayah)</div>
+          <div class="text-lg font-semibold tabular-nums">
+            {formatIDR(t.labaInvestor, { compact: true })}
+          </div>
+        </div>
+        <div>
+          <div class="text-[var(--color-ink-soft)] text-xs">Laba Bisnis Owner (Wilayah Pusat)</div>
+          <div class="text-lg font-semibold tabular-nums">
+            {formatIDR(t.labaOwner, { compact: true })}
+          </div>
+        </div>
+        <div class="border-t border-slate-100 pt-3">
+          <div class="text-[var(--color-ink-soft)] text-xs">Total Operasional Cost</div>
+          <div class="tabular-nums">{formatIDR(t.operasionalCost, { compact: true })}</div>
+        </div>
+        <div>
+          <div class="text-[var(--color-ink-soft)] text-xs">Total COGS (HPP)</div>
+          <div class="tabular-nums">{formatIDR(t.cogs, { compact: true })}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-6">
+    <div class="card">
+      <h2 class="font-semibold mb-3">Top 5 Nett Profit</h2>
+      <ol class="space-y-2 text-sm">
+        {
+          topProfit.map((r, i) => (
+            <li class="flex items-center justify-between gap-3">
+              <span class="flex items-center gap-2">
+                <span class="text-[var(--color-ink-soft)] tabular-nums w-5">{i + 1}.</span>
+                <a href={`/outlets/${r.outlet.code}`} class="hover:text-[var(--color-brand)]">
+                  {r.outlet.name}
+                </a>
+              </span>
+              <span class="tabular-nums text-[var(--color-positive)] font-medium">
+                {formatIDR(r.metric, { compact: true })}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <div class="card">
+      <h2 class="font-semibold mb-3">Top 5 Sales</h2>
+      <ol class="space-y-2 text-sm">
+        {
+          topSales.map((r, i) => (
+            <li class="flex items-center justify-between gap-3">
+              <span class="flex items-center gap-2">
+                <span class="text-[var(--color-ink-soft)] tabular-nums w-5">{i + 1}.</span>
+                <a href={`/outlets/${r.outlet.code}`} class="hover:text-[var(--color-brand)]">
+                  {r.outlet.name}
+                </a>
+              </span>
+              <span class="tabular-nums">{formatIDR(r.metric, { compact: true })}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <div class="card">
+      <h2 class="font-semibold mb-3">Bottom 5 Nett Profit</h2>
+      <ol class="space-y-2 text-sm">
+        {
+          bottomProfit.map((r, i) => (
+            <li class="flex items-center justify-between gap-3">
+              <span class="flex items-center gap-2">
+                <span class="text-[var(--color-ink-soft)] tabular-nums w-5">{i + 1}.</span>
+                <a href={`/outlets/${r.outlet.code}`} class="hover:text-[var(--color-brand)]">
+                  {r.outlet.name}
+                </a>
+              </span>
+              <span
+                class:list={[
+                  "tabular-nums font-medium",
+                  r.metric >= 0
+                    ? "text-[var(--color-positive)]"
+                    : "text-[var(--color-negative)]",
+                ]}
+              >
+                {formatIDR(r.metric, { compact: true })}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+
+  <div class="card mt-6">
+    <h2 class="font-semibold mb-3">Outlet dengan Waste Tertinggi</h2>
+    <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm">
+      {
+        topWaste.map((r) => (
+          <li class="border border-[var(--color-border)] rounded-lg p-3">
+            <a
+              href={`/outlets/${r.outlet.code}`}
+              class="font-medium text-[var(--color-ink)] hover:text-[var(--color-brand)] block"
+            >
+              {r.outlet.name}
+            </a>
+            <div class="text-xs text-[var(--color-ink-soft)] mt-0.5 capitalize">
+              {r.outlet.wilayah} · {r.outlet.city}
+            </div>
+            <div class="mt-2 tabular-nums text-[var(--color-negative)] font-medium">
+              {formatIDR(r.metric, { compact: true })}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</Layout>

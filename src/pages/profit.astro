@@ -1,0 +1,197 @@
+---
+import Layout from "../layouts/Layout.astro";
+import KpiCard from "../components/KpiCard.astro";
+import RegionFilter from "../components/RegionFilter.astro";
+import { getAllOutlets, getCities } from "../lib/seed";
+import { aggregateByWilayah, filterOutlets, totals } from "../lib/aggregate";
+import { formatIDR, formatPct } from "../lib/pnl";
+import type { Wilayah } from "../lib/types";
+
+export const prerender = false;
+
+const url = Astro.url;
+const wilayahParam = url.searchParams.get("wilayah");
+const cityParam = url.searchParams.get("city") ?? undefined;
+
+const wilayah: Wilayah | undefined =
+  wilayahParam === "barat" || wilayahParam === "timur" ? wilayahParam : undefined;
+
+const all = getAllOutlets();
+const filtered = filterOutlets(all, wilayah, cityParam);
+const cities = getCities(wilayah);
+const t = totals(filtered);
+const byWilayah = aggregateByWilayah(filtered);
+const margin = t.sales ? t.nettProfit / t.sales : 0;
+const grossMarginPct = t.sales ? t.grossMargin / t.sales : 0;
+
+// Sorted city ranking
+const cityMap = new Map<
+  string,
+  { city: string; wilayah: Wilayah; sales: number; nettProfit: number; outlets: number }
+>();
+for (const o of filtered) {
+  const key = `${o.wilayah}::${o.city}`;
+  const cur = cityMap.get(key) ?? {
+    city: o.city,
+    wilayah: o.wilayah,
+    sales: 0,
+    nettProfit: 0,
+    outlets: 0,
+  };
+  cur.sales += o.pnl.totals.sales;
+  cur.nettProfit += o.pnl.totals.nettProfit;
+  cur.outlets += 1;
+  cityMap.set(key, cur);
+}
+const cityRanking = Array.from(cityMap.values()).sort((a, b) => b.nettProfit - a.nettProfit);
+
+const subtitle = (() => {
+  if (wilayah && cityParam) return `Wilayah ${wilayah} · ${cityParam}`;
+  if (wilayah) return `Wilayah ${wilayah}`;
+  if (cityParam) return cityParam;
+  return "Semua wilayah";
+})();
+---
+
+<Layout title="Profit Overview" subtitle={`${filtered.length} outlet · ${subtitle}`}>
+  <RegionFilter selected={wilayah} selectedCity={cityParam} cities={cities} basePath="/profit" />
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+    <KpiCard label="Sales" value={formatIDR(t.sales, { compact: true })} hint="Total revenue" />
+    <KpiCard
+      label="Gross Margin"
+      value={formatIDR(t.grossMargin, { compact: true })}
+      hint={`${formatPct(grossMarginPct)} dari sales`}
+    />
+    <KpiCard
+      label="Operasional Cost"
+      value={formatIDR(t.operasionalCost, { compact: true })}
+    />
+    <KpiCard
+      label="Nett Profit"
+      value={formatIDR(t.nettProfit, { compact: true })}
+      hint={`Margin ${formatPct(margin)}`}
+      tone={t.nettProfit >= 0 ? "positive" : "negative"}
+    />
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+    <KpiCard
+      label="Laba Investor (Store Wilayah)"
+      value={formatIDR(t.labaInvestor, { compact: true })}
+      hint="Bagi hasil ke investor"
+    />
+    <KpiCard
+      label="Laba Bisnis Owner (Wilayah Pusat)"
+      value={formatIDR(t.labaOwner, { compact: true })}
+      hint="Bagi hasil ke owner"
+    />
+  </div>
+
+  <div class="card mt-6">
+    <h2 class="font-semibold mb-3">Performance per Wilayah</h2>
+    <table class="w-full text-sm">
+      <thead>
+        <tr class="text-left text-[11px] uppercase tracking-wider text-[var(--color-ink-soft)]">
+          <th class="py-2 font-medium">Wilayah</th>
+          <th class="py-2 font-medium text-right">Outlet</th>
+          <th class="py-2 font-medium text-right">Sales</th>
+          <th class="py-2 font-medium text-right">Gross Margin</th>
+          <th class="py-2 font-medium text-right">Operasional</th>
+          <th class="py-2 font-medium text-right">Nett Profit</th>
+          <th class="py-2 font-medium text-right">Margin</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {
+          byWilayah.map((r) => {
+            const m = r.sales ? r.nettProfit / r.sales : 0;
+            return (
+              <tr>
+                <td class="py-2 capitalize font-medium">{r.wilayah}</td>
+                <td class="py-2 text-right tabular-nums">{r.outletCount}</td>
+                <td class="py-2 text-right tabular-nums">
+                  {formatIDR(r.sales, { compact: true })}
+                </td>
+                <td class="py-2 text-right tabular-nums">
+                  {formatIDR(r.grossMargin, { compact: true })}
+                </td>
+                <td class="py-2 text-right tabular-nums">
+                  {formatIDR(r.operasionalCost, { compact: true })}
+                </td>
+                <td
+                  class:list={[
+                    "py-2 text-right tabular-nums font-medium",
+                    r.nettProfit >= 0
+                      ? "text-[var(--color-positive)]"
+                      : "text-[var(--color-negative)]",
+                  ]}
+                >
+                  {formatIDR(r.nettProfit, { compact: true })}
+                </td>
+                <td class="py-2 text-right tabular-nums">{formatPct(m)}</td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card mt-6 p-0 overflow-hidden">
+    <div class="px-4 py-3 border-b border-slate-100">
+      <h2 class="font-semibold">Ranking per Kota</h2>
+    </div>
+    <div class="overflow-x-auto max-h-[600px] overflow-y-auto">
+      <table class="min-w-full text-sm">
+        <thead class="bg-slate-50 sticky top-0 text-left text-[11px] uppercase tracking-wider text-[var(--color-ink-soft)]">
+          <tr>
+            <th class="px-4 py-2 font-medium w-12">#</th>
+            <th class="px-4 py-2 font-medium">Kota</th>
+            <th class="px-4 py-2 font-medium">Wilayah</th>
+            <th class="px-4 py-2 font-medium text-right">Outlet</th>
+            <th class="px-4 py-2 font-medium text-right">Sales</th>
+            <th class="px-4 py-2 font-medium text-right">Nett Profit</th>
+            <th class="px-4 py-2 font-medium text-right">Margin</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 table-zebra">
+          {
+            cityRanking.map((r, i) => {
+              const m = r.sales ? r.nettProfit / r.sales : 0;
+              return (
+                <tr>
+                  <td class="px-4 py-2 tabular-nums text-[var(--color-ink-soft)]">{i + 1}</td>
+                  <td class="px-4 py-2 font-medium">
+                    <a
+                      href={`/outlets?wilayah=${r.wilayah}&city=${encodeURIComponent(r.city)}`}
+                      class="hover:text-[var(--color-brand)]"
+                    >
+                      {r.city}
+                    </a>
+                  </td>
+                  <td class="px-4 py-2 capitalize">{r.wilayah}</td>
+                  <td class="px-4 py-2 text-right tabular-nums">{r.outlets}</td>
+                  <td class="px-4 py-2 text-right tabular-nums">
+                    {formatIDR(r.sales, { compact: true })}
+                  </td>
+                  <td
+                    class:list={[
+                      "px-4 py-2 text-right tabular-nums font-medium",
+                      r.nettProfit >= 0
+                        ? "text-[var(--color-positive)]"
+                        : "text-[var(--color-negative)]",
+                    ]}
+                  >
+                    {formatIDR(r.nettProfit, { compact: true })}
+                  </td>
+                  <td class="px-4 py-2 text-right tabular-nums">{formatPct(m)}</td>
+                </tr>
+              );
+            })
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</Layout>

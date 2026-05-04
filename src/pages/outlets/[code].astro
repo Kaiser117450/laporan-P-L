@@ -1,0 +1,230 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import KpiCard from "../../components/KpiCard.astro";
+import PnLTable from "../../components/PnLTable.astro";
+import { getAllOutlets, getOutlet } from "../../lib/seed";
+import { formatIDR, formatPct } from "../../lib/pnl";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+  return getAllOutlets().map((o) => ({ params: { code: o.code } }));
+}
+
+const { code } = Astro.params;
+const outlet = getOutlet(code as string);
+if (!outlet) {
+  return Astro.redirect("/outlets");
+}
+
+const stockBahan = outlet.stockOpname.filter((l) => l.section === "bahan_baku");
+const stockTambahan = outlet.stockOpname.filter((l) => l.section === "tambahan");
+const wasteAll = outlet.waste;
+const margin = outlet.pnl.totals.sales
+  ? outlet.pnl.totals.nettProfit / outlet.pnl.totals.sales
+  : 0;
+---
+
+<Layout
+  title={outlet.name}
+  subtitle={`Wilayah ${outlet.wilayah} · ${outlet.city} · Periode ${outlet.period}`}
+>
+  <a href="/outlets" class="text-sm text-[var(--color-brand)] hover:underline mb-4 inline-block"
+    >← Kembali ke daftar outlet</a
+  >
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <KpiCard
+      label="Sales (Revenue)"
+      value={formatIDR(outlet.pnl.totals.sales)}
+      tone="pink"
+      hint="Input langsung outlet"
+    />
+    <KpiCard
+      label="Nett Profit"
+      value={formatIDR(outlet.pnl.totals.nettProfit)}
+      hint={`Margin ${formatPct(margin)}`}
+      tone={outlet.pnl.totals.nettProfit >= 0 ? "positive" : "negative"}
+    />
+    <KpiCard
+      label="Stock Opname"
+      value={formatIDR(outlet.totalStockValue)}
+      hint={`${outlet.stockOpname.length} item`}
+    />
+    <KpiCard
+      label="Waste"
+      value={formatIDR(outlet.totalWasteValue)}
+      hint={`${wasteAll.length} item`}
+      tone="negative"
+    />
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+    <KpiCard label="COGS (HPP)" value={formatIDR(outlet.pnl.totals.cogs)} />
+    <KpiCard label="Gross Margin" value={formatIDR(outlet.pnl.totals.grossMargin)} />
+    <KpiCard label="Operasional Cost" value={formatIDR(outlet.pnl.totals.operasionalCost)} />
+    <KpiCard label="Saving" value={formatIDR(outlet.pnl.totals.saving)} />
+  </div>
+
+  <section class="mt-8">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-lg font-semibold">P&amp;L Bayangan</h2>
+      <span
+        class="text-xs px-2 py-1 rounded-full bg-[var(--color-brand-soft)] text-[var(--color-brand)]"
+      >
+        Sel berlatar pink = input langsung outlet
+      </span>
+    </div>
+    <PnLTable lines={outlet.pnl.lines} />
+  </section>
+
+  <section class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div class="card p-0 overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+        <h2 class="font-semibold">Stock Opname — Bahan Baku &amp; Kemasan</h2>
+        <span class="text-xs text-[var(--color-ink-soft)] tabular-nums">
+          {formatIDR(stockBahan.reduce((a, l) => a + l.value, 0))}
+        </span>
+      </div>
+      <div class="overflow-x-auto max-h-[420px] overflow-y-auto">
+        <table class="min-w-full text-sm">
+          <thead class="bg-slate-50 sticky top-0 text-left text-[11px] uppercase tracking-wider text-[var(--color-ink-soft)]">
+            <tr>
+              <th class="px-3 py-2 font-medium">Item</th>
+              <th class="px-3 py-2 font-medium text-right">Qty</th>
+              <th class="px-3 py-2 font-medium text-right">Harga</th>
+              <th class="px-3 py-2 font-medium text-right">Value</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {
+              stockBahan.map((l) => (
+                <tr>
+                  <td class="px-3 py-1.5">
+                    <div class="font-medium text-[var(--color-ink)]">{l.name}</div>
+                    <div class="text-[11px] text-[var(--color-ink-soft)]">{l.unit}</div>
+                  </td>
+                  <td class="px-3 py-1.5 text-right tabular-nums">{l.qty}</td>
+                  <td class="px-3 py-1.5 text-right tabular-nums">
+                    {formatIDR(l.price)}
+                  </td>
+                  <td class="px-3 py-1.5 text-right tabular-nums">
+                    {formatIDR(l.value)}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card p-0 overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+        <h2 class="font-semibold">Stock Opname — Tambahan</h2>
+        <span class="text-xs text-[var(--color-ink-soft)] tabular-nums">
+          {formatIDR(stockTambahan.reduce((a, l) => a + l.value, 0))}
+        </span>
+      </div>
+      <div class="overflow-x-auto max-h-[420px] overflow-y-auto">
+        <table class="min-w-full text-sm">
+          <thead class="bg-slate-50 sticky top-0 text-left text-[11px] uppercase tracking-wider text-[var(--color-ink-soft)]">
+            <tr>
+              <th class="px-3 py-2 font-medium">Item</th>
+              <th class="px-3 py-2 font-medium text-right">Qty</th>
+              <th class="px-3 py-2 font-medium text-right">Harga</th>
+              <th class="px-3 py-2 font-medium text-right">Value</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {
+              stockTambahan.length === 0 ? (
+                <tr>
+                  <td
+                    colspan="4"
+                    class="px-3 py-6 text-center text-[var(--color-ink-soft)]"
+                  >
+                    Tidak ada stok item tambahan
+                  </td>
+                </tr>
+              ) : (
+                stockTambahan.map((l) => (
+                  <tr>
+                    <td class="px-3 py-1.5">
+                      <div class="font-medium text-[var(--color-ink)]">{l.name}</div>
+                      <div class="text-[11px] text-[var(--color-ink-soft)]">{l.unit}</div>
+                    </td>
+                    <td class="px-3 py-1.5 text-right tabular-nums">{l.qty}</td>
+                    <td class="px-3 py-1.5 text-right tabular-nums">
+                      {formatIDR(l.price)}
+                    </td>
+                    <td class="px-3 py-1.5 text-right tabular-nums">
+                      {formatIDR(l.value)}
+                    </td>
+                  </tr>
+                ))
+              )
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-6">
+    <div class="card p-0 overflow-hidden">
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
+        <h2 class="font-semibold">Waste / Produk Rusak</h2>
+        <span class="text-xs text-[var(--color-ink-soft)] tabular-nums">
+          {formatIDR(outlet.totalWasteValue)}
+        </span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm">
+          <thead class="bg-slate-50 text-left text-[11px] uppercase tracking-wider text-[var(--color-ink-soft)]">
+            <tr>
+              <th class="px-3 py-2 font-medium">Item</th>
+              <th class="px-3 py-2 font-medium text-right">Qty</th>
+              <th class="px-3 py-2 font-medium text-right">Harga</th>
+              <th class="px-3 py-2 font-medium text-right">Estimasi Nilai Waste</th>
+              <th class="px-3 py-2 font-medium">Keterangan</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {
+              wasteAll.length === 0 ? (
+                <tr>
+                  <td
+                    colspan="5"
+                    class="px-3 py-6 text-center text-[var(--color-ink-soft)]"
+                  >
+                    Tidak ada waste tercatat
+                  </td>
+                </tr>
+              ) : (
+                wasteAll.map((l) => (
+                  <tr>
+                    <td class="px-3 py-1.5">
+                      <div class="font-medium text-[var(--color-ink)]">{l.name}</div>
+                      <div class="text-[11px] text-[var(--color-ink-soft)]">{l.unit}</div>
+                    </td>
+                    <td class="px-3 py-1.5 text-right tabular-nums">{l.qty}</td>
+                    <td class="px-3 py-1.5 text-right tabular-nums">
+                      {formatIDR(l.price)}
+                    </td>
+                    <td class="px-3 py-1.5 text-right tabular-nums text-[var(--color-negative)]">
+                      {formatIDR(l.value)}
+                    </td>
+                    <td class="px-3 py-1.5 text-[var(--color-ink-soft)]">
+                      {l.note ?? ""}
+                    </td>
+                  </tr>
+                ))
+              )
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</Layout>

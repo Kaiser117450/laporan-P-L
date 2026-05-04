@@ -1,0 +1,31 @@
+---
+interface Props {
+  label: string;
+  value: string;
+  hint?: string;
+  tone?: "default" | "positive" | "negative" | "pink";
+}
+
+const { label, value, hint, tone = "default" } = Astro.props;
+
+const toneCls: Record<string, string> = {
+  default: "border-[var(--color-border)]",
+  positive: "border-emerald-200 bg-emerald-50",
+  negative: "border-red-200 bg-red-50",
+  pink: "border-[#f6c0d4] bg-[var(--color-brand-soft)]",
+};
+---
+
+<div class:list={["card", toneCls[tone]]}>
+  <div class="text-[11px] uppercase tracking-wider text-[var(--color-ink-soft)] font-medium">
+    {label}
+  </div>
+  <div class="text-2xl font-semibold mt-1 text-[var(--color-ink)] tabular-nums">
+    {value}
+  </div>
+  {
+    hint ? (
+      <div class="text-xs text-[var(--color-ink-soft)] mt-1">{hint}</div>
+    ) : null
+  }
+</div>

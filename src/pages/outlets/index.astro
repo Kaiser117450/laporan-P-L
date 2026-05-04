@@ -1,0 +1,63 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import KpiCard from "../../components/KpiCard.astro";
+import RegionFilter from "../../components/RegionFilter.astro";
+import OutletTable from "../../components/OutletTable.astro";
+import { getAllOutlets, getCities } from "../../lib/seed";
+import { filterOutlets, totals } from "../../lib/aggregate";
+import { formatIDR, formatPct } from "../../lib/pnl";
+import type { Wilayah } from "../../lib/types";
+
+export const prerender = false;
+
+const url = Astro.url;
+const wilayahParam = url.searchParams.get("wilayah");
+const cityParam = url.searchParams.get("city") ?? undefined;
+
+const wilayah: Wilayah | undefined =
+  wilayahParam === "barat" || wilayahParam === "timur" ? wilayahParam : undefined;
+
+const all = getAllOutlets();
+const filtered = filterOutlets(all, wilayah, cityParam);
+const cities = getCities(wilayah);
+const t = totals(filtered);
+const margin = t.sales ? t.nettProfit / t.sales : 0;
+
+const subtitle = (() => {
+  if (wilayah && cityParam) return `Wilayah ${wilayah} · ${cityParam}`;
+  if (wilayah) return `Wilayah ${wilayah}`;
+  if (cityParam) return cityParam;
+  return "Semua wilayah";
+})();
+---
+
+<Layout title="Outlets" subtitle={`${filtered.length} outlet · ${subtitle}`}>
+  <RegionFilter selected={wilayah} selectedCity={cityParam} cities={cities} basePath="/outlets" />
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+    <KpiCard
+      label="Sales"
+      value={formatIDR(t.sales, { compact: true })}
+      hint={`${filtered.length} outlet`}
+    />
+    <KpiCard
+      label="Nett Profit"
+      value={formatIDR(t.nettProfit, { compact: true })}
+      hint={`Margin ${formatPct(margin)}`}
+      tone={t.nettProfit >= 0 ? "positive" : "negative"}
+    />
+    <KpiCard
+      label="Stock Value"
+      value={formatIDR(t.totalStockValue, { compact: true })}
+    />
+    <KpiCard
+      label="Waste Value"
+      value={formatIDR(t.totalWasteValue, { compact: true })}
+      tone="negative"
+    />
+  </div>
+
+  <div class="mt-4">
+    <OutletTable outlets={filtered} />
+  </div>
+</Layout>
