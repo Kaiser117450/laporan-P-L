@@ -1,0 +1,14 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+export const prerender = true;
+---
+
+<Layout title="404" subtitle="Halaman tidak ditemukan">
+  <div class="card text-center py-16">
+    <p class="text-[var(--color-ink-soft)]">
+      Halaman yang Anda cari tidak ada. Kembali ke
+      <a href="/" class="text-[var(--color-brand)] hover:underline">overview</a>.
+    </p>
+  </div>
+</Layout>

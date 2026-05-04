@@ -1,0 +1,76 @@
+---
+import type { PnLLine } from "../lib/types";
+import { formatIDR, formatPct } from "../lib/pnl";
+
+interface Props {
+  lines: PnLLine[];
+}
+
+const { lines } = Astro.props;
+---
+
+<div class="card p-0 overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-sm">
+      <thead class="bg-slate-50 text-left text-[11px] uppercase tracking-wider text-[var(--color-ink-soft)]">
+        <tr>
+          <th class="px-4 py-3 font-medium w-20">Kode</th>
+          <th class="px-4 py-3 font-medium">Keterangan</th>
+          <th class="px-4 py-3 font-medium text-right">Total</th>
+          <th class="px-4 py-3 font-medium text-right">%</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          lines.map((line) => {
+            const isHeader = line.source === "header";
+            const isPink = line.source === "pink";
+            const isBoldTotal =
+              line.keterangan.toUpperCase().startsWith("TOTAL ") ||
+              line.keterangan.includes("PROFIT") ||
+              line.keterangan === "GROSS MARGIN" ||
+              line.keterangan === "NETT PROFIT";
+            return (
+              <tr
+                class:list={[
+                  "border-t border-slate-100",
+                  isHeader ? "bg-slate-100/70" : "",
+                  isPink ? "bg-[var(--color-brand-soft)]/40" : "",
+                  isBoldTotal ? "font-semibold" : "",
+                ]}
+              >
+                <td class="px-4 py-2 text-[var(--color-ink-soft)] tabular-nums">
+                  {line.kode ?? ""}
+                </td>
+                <td
+                  class:list={[
+                    "px-4 py-2",
+                    isHeader
+                      ? "uppercase text-[11px] tracking-wider text-[var(--color-ink-soft)]"
+                      : "",
+                  ]}
+                >
+                  {line.keterangan}
+                  {isPink ? (
+                    <span
+                      class="ml-2 inline-flex items-center rounded-full bg-[var(--color-brand-soft)] px-2 py-0.5 text-[10px] font-medium text-[var(--color-brand)]"
+                      title="Input langsung dari outlet (sel pink di workbook)"
+                    >
+                      input
+                    </span>
+                  ) : null}
+                </td>
+                <td class="px-4 py-2 text-right tabular-nums">
+                  {isHeader ? "" : formatIDR(line.total)}
+                </td>
+                <td class="px-4 py-2 text-right tabular-nums text-[var(--color-ink-soft)]">
+                  {isHeader || line.pct === 0 ? "" : formatPct(line.pct)}
+                </td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,113 @@
+---
+import type { Wilayah } from "../lib/types";
+
+interface Props {
+  /** Currently selected wilayah, or undefined for "all". */
+  selected?: Wilayah;
+  /** Optional currently selected city. */
+  selectedCity?: string;
+  /** All available cities (already filtered by selected wilayah). */
+  cities: string[];
+  /** Base path on which the filter is rendered (used to build links). */
+  basePath?: string;
+}
+
+const { selected, selectedCity, cities, basePath = "/outlets" } = Astro.props;
+
+function buildHref(w?: Wilayah, c?: string): string {
+  const params = new URLSearchParams();
+  if (w) params.set("wilayah", w);
+  if (c) params.set("city", c);
+  const qs = params.toString();
+  return qs ? `${basePath}?${qs}` : basePath;
+}
+
+const wilayahOptions: { value?: Wilayah; label: string }[] = [
+  { value: undefined, label: "Semua" },
+  { value: "barat", label: "Barat" },
+  { value: "timur", label: "Timur" },
+];
+---
+
+<div class="card no-print" data-region-filter>
+  <div class="flex flex-wrap items-center gap-3">
+    <div class="flex flex-col gap-1">
+      <label class="text-[11px] uppercase tracking-wider text-[var(--color-ink-soft)] font-medium">
+        Wilayah
+      </label>
+      <div class="inline-flex rounded-lg border border-[var(--color-border)] overflow-hidden text-sm">
+        {
+          wilayahOptions.map((opt) => {
+            const active = opt.value === selected;
+            return (
+              <a
+                href={buildHref(opt.value)}
+                class:list={[
+                  "px-3 py-1.5",
+                  active
+                    ? "bg-[var(--color-brand)] text-white"
+                    : "bg-white text-[var(--color-ink-soft)] hover:bg-slate-50",
+                ]}
+                aria-current={active ? "true" : undefined}
+              >
+                {opt.label}
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-1 grow">
+      <label
+        for="city-select"
+        class="text-[11px] uppercase tracking-wider text-[var(--color-ink-soft)] font-medium"
+      >
+        Kota
+      </label>
+      <select
+        id="city-select"
+        class="rounded-lg border border-[var(--color-border)] bg-white px-3 py-1.5 text-sm w-full sm:w-72"
+        data-current-wilayah={selected ?? ""}
+      >
+        <option value="">Semua kota</option>
+        {
+          cities.map((c) => (
+            <option value={c} selected={selectedCity === c}>
+              {c}
+            </option>
+          ))
+        }
+      </select>
+    </div>
+
+    {
+      (selected || selectedCity) && (
+        <a
+          href={basePath}
+          class="self-end text-sm text-[var(--color-brand)] hover:underline"
+        >
+          Reset filter
+        </a>
+      )
+    }
+  </div>
+</div>
+
+<script is:inline define:vars={{ basePath }}>
+  // Navigate when the city select changes, preserving wilayah from the
+  // server-rendered selection. We avoid client-side state mutation here so the
+  // page is fully static and the URL remains the source of truth.
+  const select = document.getElementById("city-select");
+  if (select) {
+    select.addEventListener("change", (e) => {
+      const target = e.target;
+      const current = target.dataset.currentWilayah || "";
+      const params = new URLSearchParams();
+      if (current) params.set("wilayah", current);
+      if (target.value) params.set("city", target.value);
+      const qs = params.toString();
+      window.location.href = qs ? `${basePath}?${qs}` : basePath;
+    });
+  }
+</script>

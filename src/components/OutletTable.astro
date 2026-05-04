@@ -1,0 +1,102 @@
+---
+import type { OutletReport } from "../lib/types";
+import { formatIDR, formatPct } from "../lib/pnl";
+
+interface Props {
+  outlets: OutletReport[];
+}
+
+const { outlets } = Astro.props;
+const sorted = outlets
+  .slice()
+  .sort((a, b) => b.pnl.totals.nettProfit - a.pnl.totals.nettProfit);
+---
+
+<div class="card overflow-hidden p-0">
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-sm table-zebra">
+      <thead class="bg-slate-50 text-left text-[11px] uppercase tracking-wider text-[var(--color-ink-soft)]">
+        <tr>
+          <th class="px-4 py-3 font-medium">Outlet</th>
+          <th class="px-4 py-3 font-medium">Wilayah</th>
+          <th class="px-4 py-3 font-medium">Kota</th>
+          <th class="px-4 py-3 font-medium text-right">Sales</th>
+          <th class="px-4 py-3 font-medium text-right">Nett Profit</th>
+          <th class="px-4 py-3 font-medium text-right">Margin</th>
+          <th class="px-4 py-3 font-medium text-right">Stock</th>
+          <th class="px-4 py-3 font-medium text-right">Waste</th>
+          <th class="px-4 py-3"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {
+          sorted.map((o) => {
+            const margin = o.pnl.totals.sales
+              ? o.pnl.totals.nettProfit / o.pnl.totals.sales
+              : 0;
+            const profitTone =
+              o.pnl.totals.nettProfit >= 0
+                ? "text-[var(--color-positive)]"
+                : "text-[var(--color-negative)]";
+            return (
+              <tr>
+                <td class="px-4 py-2.5 font-medium text-[var(--color-ink)]">
+                  <a
+                    href={`/outlets/${o.code}`}
+                    class="hover:text-[var(--color-brand)]"
+                  >
+                    {o.name}
+                  </a>
+                </td>
+                <td class="px-4 py-2.5">
+                  <span class="capitalize">{o.wilayah}</span>
+                </td>
+                <td class="px-4 py-2.5">{o.city}</td>
+                <td class="px-4 py-2.5 text-right tabular-nums">
+                  {formatIDR(o.pnl.totals.sales, { compact: true })}
+                </td>
+                <td
+                  class:list={[
+                    "px-4 py-2.5 text-right tabular-nums font-medium",
+                    profitTone,
+                  ]}
+                >
+                  {formatIDR(o.pnl.totals.nettProfit, { compact: true })}
+                </td>
+                <td class="px-4 py-2.5 text-right tabular-nums">
+                  {formatPct(margin)}
+                </td>
+                <td class="px-4 py-2.5 text-right tabular-nums">
+                  {formatIDR(o.totalStockValue, { compact: true })}
+                </td>
+                <td class="px-4 py-2.5 text-right tabular-nums">
+                  {formatIDR(o.totalWasteValue, { compact: true })}
+                </td>
+                <td class="px-4 py-2.5 text-right">
+                  <a
+                    href={`/outlets/${o.code}`}
+                    class="text-[var(--color-brand)] text-xs hover:underline"
+                  >
+                    Detail →
+                  </a>
+                </td>
+              </tr>
+            );
+          })
+        }
+        {
+          sorted.length === 0 ? (
+            <tr>
+              <td
+                colspan="9"
+                class="px-4 py-10 text-center text-[var(--color-ink-soft)]"
+              >
+                Tidak ada outlet untuk filter yang dipilih.
+              </td>
+            </tr>
+          ) : null
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
